@@ -18,14 +18,14 @@ voice, and readability at a glance.
 ## How to run
 
 ```sh
-python3 main.py            # writes entry.txt in the current directory
+python3 main.py            # writes /output/entry.txt (default path)
 ```
 
 Or from the `entry/` copy (same file, same line):
 
 ```sh
 cd entry
-python3 main.py            # writes entry.txt in the current directory
+python3 main.py            # writes /output/entry.txt (default path)
 ```
 
 Python 3 stdlib only. Deterministic — the same line every run, no
