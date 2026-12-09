@@ -18,6 +18,12 @@ voice, and readability at a glance.
 ## How to run
 
 ```sh
+python3 main.py            # writes entry.txt in the current directory
+```
+
+Or from the `entry/` copy (same file, same line):
+
+```sh
 cd entry
 python3 main.py            # writes entry.txt in the current directory
 ```
