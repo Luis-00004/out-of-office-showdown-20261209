@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Out-of-Office One-Liner Showdown entry.
 
-Writes a single out-of-office one-liner to entry.txt.
+Writes a single out-of-office one-liner to /output/entry.txt.
 Deterministic: constant string, Python 3 stdlib only, no network,
 no randomness, no date/time dependence.
+
+Usage: python3 main.py [output_path] (default: /output/entry.txt).
 """
 
+import os
 import sys
-from pathlib import Path
 
 LINE = "Out until Monday \u2014 my pots are in the kiln and my hands are in the clay. Back once something\u2019s worth firing."
 
@@ -27,8 +29,12 @@ def validate(line: str) -> None:
 
 def main(argv) -> int:
     validate(LINE)
-    out = Path(argv[1]) if len(argv) > 1 else Path("entry.txt")
-    out.write_text(LINE, encoding="utf-8")  # exact line, no trailing newline
+    out = argv[1] if len(argv) > 1 else "/output/entry.txt"
+    directory = os.path.dirname(out)
+    if directory:
+        os.makedirs(directory, exist_ok=True)
+    with open(out, "w", encoding="utf-8", newline="") as f:
+        f.write(LINE)  # exact line, no trailing newline
     print(LINE)
     return 0
 
