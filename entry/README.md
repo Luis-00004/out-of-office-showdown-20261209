@@ -14,7 +14,7 @@ is actually worth firing.
 ## How to run
 
 ```sh
-python3 main.py            # writes entry.txt in the current directory
+python3 main.py            # writes /output/entry.txt (default path)
 python3 main.py /path/to/entry.txt   # writes to a chosen path
 ```
 
